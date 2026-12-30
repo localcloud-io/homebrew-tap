@@ -5,22 +5,22 @@
 class Localcloud < Formula
   desc "Clouds on your machine, served as cloud packs (localaws is AWS)"
   homepage "https://github.com/localcloud-io/localcloud"
-  url "https://github.com/localcloud-io/localcloud/releases/download/v0.0.0/localcloud-0.0.0.tar.gz"
-  sha256 "db256641f54d4dce30906a624668a9ffe6c964251613c686c55add0450d9cfd8"
+  url "https://github.com/localcloud-io/localcloud/releases/download/v0.1.0/localcloud-0.1.0.tar.gz"
+  sha256 "bc396d3626103f105b3684ad92e7cb9153976b97e04f09990c66c3234911b54b"
   license "Apache-2.0"
 
   bottle do
     root_url "https://ghcr.io/v2/localcloud-io/localcloud"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "fa8c969569a8c67736218ec16fe27caa990e6d5960d5fa808245be0f5401e6c5"
-    sha256 cellar: :any_skip_relocation, monterey:       "cdc4196e92d179eae90fdcb4d5c4cfc38d4b556fe95542a6f5a23912424dbff9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "6163c112c26c4437113b44291d017df9871fe36ad1a398a0dff1378559732028"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "5d8dd6066746a29bb19bc656433a2112eff39903e4fe7030e754d7a9acf651f1"
+    sha256 cellar: :any_skip_relocation, arm64_monterey: "7ac7b2217bec67b6b9e12b8c68521e7441dfa49881dd0af41e64fcee65448c12"
+    sha256 cellar: :any_skip_relocation, monterey:       "2e35017dc6cc49e5209c0aea1deb86e765c7af443ce5a39a84caaf94e18a0068"
+    sha256 cellar: :any_skip_relocation, arm64_linux:    "d17c48211dccde2d95967eb3cad99a5c0f67640b70a06aad69d894facd84c2be"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:   "fc2798c2adcaa268cdc9f410c7a24a568af3732fa37af05155e2e115932328c5"
   end
 
   depends_on "go" => :build
 
   def install
-    ldflags = "-X main.Version=0.0.0"
+    ldflags = "-X main.Version=0.1.0"
     with_env(CGO_ENABLED: "0") do
       system "go", "build", *std_go_args(ldflags:), "./cmd/localcloud"
     end
